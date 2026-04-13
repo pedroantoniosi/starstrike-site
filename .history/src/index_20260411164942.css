@@ -1,0 +1,32 @@
+@import "tailwindcss";
+@import "bootstrap-icons/font/bootstrap-icons.css";
+
+:root {
+  --primaryColor: #FFFD01;
+  --light: #fff;
+  --dark: #000;
+  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --mono: ui-monospace, Consolas, monospace;
+  color-scheme: light dark;
+  color: var(--text);
+  background: var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--dark);
+}
+
+
+.bg-primary {
+  background-color: var(--primaryColor);
+}
+
+.text-primary {
+  color: var(--primaryColor);
+}
+
+.border-primary {
+  border-color: var(--primaryColor);
+}

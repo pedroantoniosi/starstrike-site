@@ -1,0 +1,16 @@
+import { ApiItem } from "./types";
+
+export const api1: ApiItem[] = [
+  {
+    titulo: "Projeto Alpha",
+    subtitulo: "Primeira versão do sistema",
+    imagem: "https://via.placeholder.com/200",
+    url: "https://example.com/alpha",
+  },
+  {
+    titulo: "Projeto Beta",
+    subtitulo: "Evolução do sistema",
+    imagem: "https://via.placeholder.com/200",
+    url: "https://example.com/beta",
+  },
+];

@@ -1,0 +1,11 @@
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import Home from "./app/home";
+import "./index.css";
+import About from "./app/about";
+
+createRoot(document.getElementById("root")!).render(
+  <StrictMode>
+    <About />
+  </StrictMode>,
+);

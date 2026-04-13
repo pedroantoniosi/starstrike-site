@@ -1,0 +1,5 @@
+.heroContainer {
+    background-image: url("/src/assets/img//banner-mobile.png");
+    background-position: center;
+    background-size: cover;
+}

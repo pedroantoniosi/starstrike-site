@@ -1,0 +1,39 @@
+import styles from "./index.module.css";
+export default function Home() {
+  return (
+    <div className="flex flex-col gap-4">
+      <section className={`${styles.heroContainer} min-h-svh`}>
+        <h2 className="bg-yellow-300">Olá mundo</h2>
+      </section>
+
+      <section className="p-4">
+        <h2 className="text-center text-white text-2xl">Ultimas Noticcias</h2>
+        <div className="grid grid-col-1 md:grid-col-2">
+          <div
+            className={`${styles.card} flex flex-col rounded-2xl overflow-hidden`}
+          >
+            <img src="/src/assets/fmx.png" alt="" />
+            <div
+              className={`${styles.caption} border-t-4 border-yellow-300 p-2`}
+            >
+              <h2 className="text-white text-xl font-bold">
+                Aqui será o texto do card
+              </h2>
+              <p className="text-gray-400 font-medium">
+                Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                Veritatis officia nulla ipsa.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2 className="text-center text-white text-2l font-bold">
+          Lorem ipsum dolor sit amet consectetur.
+        </h2>
+        <img src="/src/assets/bike.webp" alt="" />
+      </section>
+    </div>
+  );
+}
