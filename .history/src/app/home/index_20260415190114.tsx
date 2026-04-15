@@ -1,0 +1,117 @@
+import styles from "./index.module.css";
+import { news } from "../../api/news";
+import { Slider } from "../../components/slider";
+import { drinks } from "../../api/energyDrinks";
+import CardDrinks from "../../components/cardDrinks/index;";
+import Card from "../../components/card/card";
+
+export default function Home() {
+  return (
+    <div className="flex flex-col gap-4">
+      <section className={`${styles.heroContainer} min-h-svh`}>
+        <button className="bg-primary py-1 px-2  rounded-sm">
+          <i className="bi bi-list text-2xl"></i>
+        </button>
+      </section>
+
+      {/* Bebidas */}
+      <section className="p-2 md:p-4">
+        <h2 className="text-center text-white text-2xl font-bold">
+          Bebidas Energéticas
+        </h2>
+        <div className="relative">
+          <Slider>
+            {drinks.map((item) => (
+              <div className="embla__slide">
+                <CardDrinks key={item.id} item={item} />
+              </div>
+            ))}
+          </Slider>
+        </div>
+      </section>
+
+      {/* Noticias */}
+      <section className="p-4">
+        <h2 className="text-center text-white text-2xl font-bold">
+          Ultimas Noticcias
+        </h2>
+        <div className="grid grid-cols-1 md:grid-cols-2  gap-2">
+          {news.slice(0, 3).map((item) => (
+            <div
+              key={item.id}
+              className={`${styles.card} flex flex-col rounded-2xl overflow-hidden`}
+            >
+              <img
+                className="w-full h-auto object-cover"
+                src={item.imagem[0]}
+                alt={item.titulo}
+              />
+
+              <div
+                className={`${styles.caption} border-t-4 border-primary p-2 flex flex-col gap-2`}
+              >
+                <h2 className="text-white text-xl font-bold">{item.titulo}</h2>
+
+                <p className="text-gray-400 font-medium text-dots-2">
+                  {item.subtitulo}
+                </p>
+
+                <div className="flex flex-row gap-2">
+                  <span className="font-medium text-primary text-sm">
+                    {new Date().toLocaleDateString("pt-BR")}
+                  </span>
+                  <span className="font-medium text-primary text-sm">FMX</span>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Videos */}
+      <section className="p-4">
+        <h2 className="text-center text-white text-2xl font-bold">Videos</h2>
+        <div className="grid grid-col-1 md:grid-col-2">
+          <Slider>
+            <div className="embla__slide">
+              {items
+                .filter((item) => item.cardType === "videos")
+                .map((item) => (
+                  <Card key={item.id} item={item} />
+                ))}
+            </div>
+          </Slider>
+        </div>
+      </section>
+
+      {/* Eventos */}
+      <section>
+        <h2 className="text-center text-white text-2xl font-bold">Eventos</h2>
+        <img src="/src/assets/img/bike.webp" alt="" />
+      </section>
+
+      {/* Newsletter */}
+      <section className="flex flex-col justify-center content-center bg-primary min-h-[400px] flex flex-col gap-6 p-4 ">
+        <h2 className="text-center font-bold text-2xl">
+          Fique por dentro de tudo!
+        </h2>
+        <p className="text-center text-lg">
+          Inscreva-se na nossa newsletter e não perca nenhuma novidade.
+        </p>
+        <form
+          action=""
+          className="flex justify-between gap-2 bg-black text-white rounded-md"
+        >
+          <input
+            placeholder="Endereço de Email"
+            type="text"
+            className="p-3 w-full text-white outline-none border-none"
+          />
+          <button className="p-3">
+            <i className="bi bi-arrow-right text-2xl text-white w-[250]"></i>
+          </button>
+        </form>
+      </section>
+    </div>
+  );
+}

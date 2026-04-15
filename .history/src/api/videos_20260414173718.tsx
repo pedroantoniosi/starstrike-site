@@ -1,0 +1,20 @@
+import type { ApiItem } from "../types/types";
+
+export const videos: ApiItem[] = [
+  {
+    id: 1,
+    titulo: "Projeto Alpha",
+    subtitulo: "Versão recomendada",
+    imagem: ["/src/assets/img/videos/videos-1.png", "/src/assets/img/videos/"],
+    route: "",
+    date: new Date().toISOString(),
+  },
+  {
+    id: 2,
+    titulo: "Projeto Alpha",
+    subtitulo: "Versão recomendada",
+    imagem: ["/src/assets/img/videos/videos-1.png", "/src/assets/img/videos/"],
+    route: "",
+    date: new Date().toISOString(),
+  },
+];

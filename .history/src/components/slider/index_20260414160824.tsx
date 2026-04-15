@@ -1,0 +1,23 @@
+import React from "react";
+import useEmblaCarousel from "embla-carousel-react";
+
+type sliderProps = {
+  children?: React.ReactNode;
+};
+
+export function Slider({ children }: sliderProps) {
+  const [emblaRef] = useEmblaCarousel();
+
+  return (
+    <div className="embla">
+      <div className="embla__viewport" ref={emblaRef}>
+        <div className="embla__container">{children}</div>
+      </div>
+
+      <div className="w-full flex gap-2 justify-between align-self-center">
+        <button className="embla__prev bg-red-500">Prev</button>
+        <button className="embla__next bg-red-500">Next</button>
+      </div>
+    </div>
+  );
+}

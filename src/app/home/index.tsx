@@ -1,32 +1,33 @@
 import styles from "./index.module.css";
 import { news } from "../../api/news";
+import { Slider } from "../../components/slider";
+import { drinks } from "../../api/drinks";
+import CardDrinks from "../../components/cardDrinks/index;";
+import { videos } from "../../api/videos";
+import Card from "../../components/card/card";
 
 export default function Home() {
   return (
     <div className="flex flex-col gap-4">
       <section className={`${styles.heroContainer} min-h-svh`}>
-        <h2 className="bg-primary  p-2">Olá mundo</h2>
+        <button className="bg-primary py-1 px-2  rounded-sm">
+          <i className="bi bi-list text-2xl"></i>
+        </button>
       </section>
 
       {/* Bebidas */}
-      <section>
+      <section className="p-2 md:p-4">
         <h2 className="text-center text-white text-2xl font-bold">
           Bebidas Energéticas
         </h2>
-        <div className={`${styles.slider} flex .flex-col`}>
-          <div className={`${styles.sliderCard} flex flex-col w-full`}>
-            <div className={`${styles.sliderCaption}`}>
-              <h2 className="text-center text-lg text-primary font-medium">
-                StarStrike Original
-              </h2>
-            </div>
-            <img
-              className="mx-auto"
-              src="/src/assets/img/drinks/starstrike-original.png"
-              alt=""
-              width={250}
-            />
-          </div>
+        <div className="relative">
+          <Slider>
+            {drinks.map((item) => (
+              <div className="embla__slide">
+                <CardDrinks key={item.id} item={item} />
+              </div>
+            ))}
+          </Slider>
         </div>
       </section>
 
@@ -36,7 +37,7 @@ export default function Home() {
           Ultimas Noticcias
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-2  gap-2">
-          {news.map((item) => (
+          {news.slice(0, 3).map((item) => (
             <div
               key={item.id}
               className={`${styles.card} flex flex-col rounded-2xl overflow-hidden`}
@@ -71,38 +72,16 @@ export default function Home() {
       {/* Videos */}
       <section className="p-4">
         <h2 className="text-center text-white text-2xl font-bold">Videos</h2>
-        <div className="grid grid-col-1 md:grid-col-2">
-          <div
-            className={`${styles.card} relative flex flex-col rounded-2xl overflow-hidden h-[600px] bg-amber-300`}
-          >
-            <img
-              src="/src/assets/img/videos/videos-1.png"
-              alt=""
-              className="aboslute h-full  object-cover"
-            />
-            <div
-              className={`${styles.caption} flex  flex-col  gap-2 absolute bottom-[0] bg-primary p-4`}
-            >
-              <h2 className="text-black text-xl font-bold">
-                Aqui será o texto do card
-              </h2>
-              <p className="text-gray-800 font-medium text-dots-2">
-                Lorem ipsum dolor sit amet consectetur adipisicing elit.
-                Veritatis officia nulla ipsa.
-              </p>
-              <div className="flex flex-row gap-2 text-black">
-                <span className="font-medium  text-sm">
-                  {new Date().toLocaleDateString("pt-BR")}
-                </span>
-                <span className="font-medium text-black text-sm">FMX</span>
-              </div>
-            </div>
-            <div className="absolute  w-full h-full grid place-items-center">
-              <button>
-                <i className="bi bi-play-circle-fill text-white text-8xl"></i>
-              </button>
-            </div>
-          </div>
+        <div className="">
+          <Slider>
+            {videos
+              .filter((item) => item.cardType == "videos")
+              .map((item) => (
+                <div className="embla__slide">
+                  <Card key={item.id} item={item} />
+                </div>
+              ))}
+          </Slider>
         </div>
       </section>
 

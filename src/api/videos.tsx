@@ -1,16 +1,24 @@
-import type { ApiItem } from "../types/types";
+import type { ApiItem } from "../types/cardTypes";
 
 export const videos: ApiItem[] = [
   {
+    id: 1,
     titulo: "Projeto Alpha",
-    subtitulo: "Primeira versão do sistema",
-    imagem: "https://via.placeholder.com/200",
-    route: "https://example.com/alpha",
+    subtitulo: "Versão recomendada",
+    imagem: ["/src/assets/img/videos/videos-1.png"],
+    route: "",
+    data: new Date().toISOString(),
+    categoria: "sports",
+    cardType: "videos",
   },
   {
-    titulo: "Projeto Beta",
-    subtitulo: "Evolução do sistema",
-    imagem: "https://via.placeholder.com/200",
-    url: "https://example.com/beta",
+    id: 2,
+    titulo: "Projeto Alpha",
+    subtitulo: "Versão recomendada",
+    imagem: ["/src/assets/img/videos/videos-2.png"],
+    route: "",
+    data: new Date().toISOString(),
+    categoria: "sports",
+    cardType: "videos",
   },
 ];

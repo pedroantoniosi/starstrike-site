@@ -6,4 +6,6 @@ export type ApiItem = {
   route: string;
   text?: string[];
   date?: string;
+  tag?: "Sports" | "Events" | "Gaming";
+  cardType: "videos" | "news" | "default";
 };
